@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS Billing System | Shiva Balan</title>
+  <meta name="description" content="Industrial POS billing system project details." />
+  <script src="./project.js"></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+
+  <!-- reuse your background -->
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <!-- topbar -->
+  <header class="topbar">
+    <div class="leftSide">
+      <a class="brand" href="index.html#projects" aria-label="Back to projects">
+        <span class="brand__title">← Back to Projects</span>
+      </a>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html#home">Home</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main style="padding-top:110px;">
+    <section class="section projectPage">
+
+      <!-- HERO -->
+      <div class="projectHero">
+        <div class="projectHero__left">
+          <div class="mono subtle">/ project_01</div>
+          <h1 class="projectTitle">Industrial POS Billing System</h1>
+          <p class="lead">
+            15.6-inch industrial all-in-one POS billing system for high-volume retail environments.
+            Designed for <b>2000+ daily transactions</b>, GST billing, and high-speed thermal printing.
+          </p>
+
+          <div class="projectTags">
+            <span class="tag">STM32</span>
+            <span class="tag">Embedded C</span>
+            <span class="tag">UART / RS-232</span>
+            <span class="tag">Thermal Printer</span>
+            <span class="tag">Retail POS</span>
+          </div>
+
+          <div class="projectCTAs">
+            <a class="btn btn--primary" href="#specs">View Specs</a>
+            <a class="btn btn--ghost" href="#contrib">My Contribution</a>
+          </div>
+        </div>
+
+        <!-- POS animation panel -->
+        <div class="projectHero__right">
+          <div class="posPanel">
+            <div class="posPanel__head mono">
+              POS_CONSOLE :: thermal_printer
+              <span class="posStatus"><span class="pulseDot"></span>RUN</span>
+            </div>
+
+            <div class="posDevice">
+              <div class="posScreen">
+                <div class="posScreen__title mono">POS UI</div>
+                <div id="posRows" class="posCards"></div>
+
+                <div class="posScreen__rows mono" id="posRows">
+                  <!-- animated by JS -->
+                </div>
+              </div>
+
+              <div class="posPrinter">
+                <div class="posPrinter__top"></div>
+                <div class="posPrinter__slot"></div>
+              
+                <!-- printer paper window -->
+                <div class="posPaper">
+                  <div class="posPaper__tear"></div>
+                  <pre class="posReceipt mono" id="posReceipt"></pre>
+                </div>
+              
+                <div class="posPrinter__btns">
+                    <pre class="posReceipt mono" id="posReceipt"></pre>
+
+                    <button class="btn btn--ghost" id="printBtn" type="button">Print</button>
+                    <button class="btn btn--ghost" id="clearPrintBtn" type="button">Clear</button>
+                    
+                </div>
+              </div>
+              
+            </div>
+
+            <div class="posPanel__foot mono subtle">
+              log: GST enabled • printer 80mm • comm: UART/RS232 .
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPECS -->
+      <div id="specs" class="panel" style="margin-top:18px;">
+        <div class="panel__head">
+          <span class="mono subtle">Specifications</span>
+        </div>
+        <div class="panel__body">
+          <div class="specGrid">
+            <div class="specItem">
+              <div class="mono subtle">Display</div>
+              <div class="specVal">15.6″ Full HD capacitive touch</div>
+            </div>
+            <div class="specItem">
+              <div class="mono subtle">Body</div>
+              <div class="specVal">Industrial metal body • fanless</div>
+            </div>
+            <div class="specItem">
+              <div class="mono subtle">Usage</div>
+              <div class="specVal">2000+ bills/day capability</div>
+            </div>
+            <div class="specItem">
+              <div class="mono subtle">Printer</div>
+              <div class="specVal">80mm thermal printer support</div>
+            </div>
+            <div class="specItem">
+              <div class="mono subtle">Billing</div>
+              <div class="specVal">GST billing • discount • logo</div>
+            </div>
+            <div class="specItem">
+              <div class="mono subtle">Database</div>
+              <div class="specVal">3000+ products</div>
+            </div>
+            <div class="specItem">
+              <div class="mono subtle">Reports</div>
+              <div class="specVal">7+ analytical sales reports</div>
+            </div>
+            <div class="specItem">
+              <div class="mono subtle">Interfaces</div>
+              <div class="specVal">UART / RS-232 / USB peripherals</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTENT BLOCKS -->
+      <div class="projectSections">
+
+        <div class="panel">
+          <div class="panel__head">
+            <span class="mono subtle">Project Overview</span>
+          </div>
+          <div class="panel__body">
+            <p class="subtle">
+              Developed a 15.6-inch industrial all-in-one POS billing system for high-volume retail environments.
+              The system supports GST billing, high-speed thermal printing, and multi-interface peripheral connectivity,
+              designed for 2000+ daily transactions.
+            </p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <span class="mono subtle">Key Features</span>
+          </div>
+          <div class="panel__body">
+            <ul class="projList">
+              <li>15.6″ Full HD capacitive touch display</li>
+              <li>Industrial metal body (fanless design)</li>
+              <li>High-brightness display for shop environments</li>
+              <li>Built-in GST billing software</li>
+              <li>Supports 3000+ products database</li>
+              <li>Discount & custom logo billing</li>
+              <li>2000+ bills/day processing capability</li>
+              <li>7+ analytical sales reports</li>
+              <li>80 mm thermal printer support</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel" id="contrib">
+          <div class="panel__head">
+            <span class="mono subtle">My Contribution</span>
+          </div>
+          <div class="panel__body">
+            <ul class="projList">
+              <li>Designed and configured embedded firmware</li>
+              <li>UART / RS232 communication integration</li>
+              <li>Thermal printer protocol handling</li>
+              <li>GST billing logic implementation</li>
+              <li>Product database management</li>
+              <li>Hardware bring-up & debugging</li>
+              <li>Real-time testing for retail usage</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <span class="mono subtle">Technologies Used</span>
+          </div>
+          <div class="panel__body">
+            <div class="tagRow">
+              <span class="tag">STM32 microcontroller</span>
+              <span class="tag">Embedded C</span>
+              <span class="tag">UART / RS-232 / USB</span>
+              <span class="tag">Thermal printer protocol</span>
+              <span class="tag">RTOS (optional)</span>
+              <span class="tag">PCB hardware debugging</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="footer mono subtle" style="margin-top:26px;">
+        <span>© <span id="year"></span> Shiva • project_01</span>
+        <span class="sep">•</span>
+        <a href="#specs">top</a>
+      </footer>
+
+    </section>
+  </main>
+
+  <script>
+    // year
+    const y = document.getElementById("year");
+    if (y) y.textContent = String(new Date().getFullYear());
+  </script>
+  <script src="./project1.js"></script>
+</body>
+</html>

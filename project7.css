@@ -1,0 +1,217 @@
+/* ===== Project 7 RFID Attendance ===== */
+.pTop{ max-width:1140px; margin:0 auto; padding:18px 20px; display:flex; justify-content:space-between; align-items:center; }
+.pBack{ padding:8px 10px; border-radius:12px; border:1px solid var(--stroke2); }
+.pBack:hover{ text-decoration:none; border-color:var(--stroke); background:rgba(255,255,255,0.03); }
+
+.pHero{ max-width:1140px; margin:0 auto; padding:26px 20px 10px; display:grid; grid-template-columns:1.1fr 0.9fr; gap:16px; }
+@media (max-width:980px){ .pHero{ grid-template-columns:1fr; } }
+
+.pTitle{ margin:10px 0 0; font-size: clamp(30px, 3.2vw, 46px); letter-spacing:-0.03em; line-height:1.06; }
+.pLead{ margin-top:12px; line-height:1.7; }
+.pTags{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+.pCTA{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px; }
+
+.pGrid{ max-width:1140px; margin:0 auto; padding:18px 20px 40px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:980px){ .pGrid{ grid-template-columns:1fr; } }
+
+.pCard{
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  box-shadow: 0 12px 45px rgba(0,0,0,0.28);
+  padding: 16px;
+}
+.pList{ margin:10px 0 0; padding-left:18px; line-height:1.75; }
+.pList li{ margin:6px 0; }
+
+.pFooter{
+  max-width:1140px; margin:0 auto; padding:18px 20px 32px;
+  border-top:1px solid var(--stroke2);
+  display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;
+}
+
+/* console */
+.rfBox{
+  border-radius: var(--radius);
+  border: 1px solid var(--stroke);
+  background: var(--panel);
+  box-shadow: 0 18px 70px rgba(0,0,0,0.35);
+  overflow:hidden;
+}
+.rfHead{
+  padding:12px 14px;
+  border-bottom:1px solid var(--stroke2);
+  display:flex; justify-content:space-between; align-items:center;
+  background: rgba(255,255,255,0.02);
+}
+.runDot{ display:flex; align-items:center; gap:10px; }
+.dotLive{
+  width:10px; height:10px; border-radius:999px;
+  background: var(--ok);
+  box-shadow: 0 0 12px var(--ok);
+  animation: p7pulse 1.6s infinite;
+}
+@keyframes p7pulse{ 0%,100%{opacity:1;} 50%{opacity:0.35;} }
+
+.rfBody{ padding:12px; }
+
+.rfFlow{
+  border-radius: 16px;
+  border: 1px solid var(--stroke2);
+  background: rgba(0,0,0,0.20);
+  padding: 12px;
+  display:grid;
+  grid-template-columns: 1fr 0.9fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+@media (max-width:980px){ .rfFlow{ grid-template-columns:1fr; } }
+
+.rfNode{
+  border-radius: 16px;
+  border: 1px solid var(--stroke2);
+  background: rgba(255,255,255,0.02);
+  padding: 12px;
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rfNode--pc{
+  background: linear-gradient(135deg, rgba(124,246,255,0.05), rgba(176,140,255,0.04));
+}
+
+.rfNode__title{ font-weight: 900; }
+.rfNode__sub{ font-size: 12px; }
+
+.rfTapArea{
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--stroke2);
+  background: rgba(0,0,0,0.18);
+  padding: 12px;
+  height: 190px;
+  overflow:hidden;
+}
+
+/* card */
+.rfCard{
+  position:absolute;
+  left: 16px;
+  top: 22px;
+  width: 220px;
+  height: 110px;
+  border-radius: 18px;
+  border: 1px solid rgba(124,246,255,0.25);
+  background: linear-gradient(135deg, rgba(124,246,255,0.12), rgba(176,140,255,0.08));
+  box-shadow: 0 16px 60px rgba(0,0,0,0.35);
+  padding: 12px;
+  transition: transform .35s ease;
+}
+.rfCard__k{ font-size: 11px; }
+.rfCard__uid{ margin-top: 10px; font-size: 12px; }
+
+/* reader */
+.rfReader{
+  position:absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 150px;
+  height: 120px;
+  border-radius: 18px;
+  border: 1px solid var(--stroke2);
+  background: rgba(255,255,255,0.02);
+  display:flex;
+  flex-direction: column;
+  align-items:center;
+  justify-content:center;
+  gap: 10px;
+}
+.rfReader__top{ font-size: 12px; opacity: 0.85; }
+.rfReader__led{
+  width: 14px; height: 14px; border-radius: 999px;
+  background: rgba(255,255,255,0.12);
+  box-shadow: 0 0 0 rgba(0,0,0,0);
+  transition: background .18s ease, box-shadow .18s ease;
+}
+.rfReader__buzz{
+  font-size: 11px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke2);
+  background: rgba(0,0,0,0.18);
+  opacity: 0.75;
+}
+
+/* lane */
+.rfLane{
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--stroke2);
+  background: rgba(0,0,0,0.14);
+  padding: 10px;
+  overflow:hidden;
+}
+.rfLane__label{ font-size: 11px; }
+.rfLine{
+  position:absolute;
+  left: 10px; right: 10px;
+  top: 50%;
+  height: 2px;
+  background: rgba(255,255,255,0.10);
+  transform: translateY(-50%);
+}
+.rfDot{
+  position:absolute;
+  top: 50%;
+  width: 12px; height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 14px rgba(124,246,255,0.45);
+  transform: translateY(-50%);
+  opacity: 0;
+}
+.rfPacket{
+  position:absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 12px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke2);
+  background: rgba(0,0,0,0.18);
+  padding: 10px 12px;
+  font-size: 12px;
+  color: rgba(230,242,255,0.82);
+}
+
+/* pc table */
+.rfStats{
+  border-radius: 14px;
+  border: 1px solid var(--stroke2);
+  background: rgba(0,0,0,0.18);
+  padding: 10px 12px;
+}
+.stRow{ display:flex; justify-content:space-between; margin: 6px 0; }
+
+.rfTable{
+  border-radius: 14px;
+  border: 1px solid var(--stroke2);
+  background: rgba(0,0,0,0.18);
+  padding: 10px 12px;
+  min-height: 160px;
+  max-height: 190px;
+  overflow:auto;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* buttons/log */
+.rfBtns{ display:flex; gap: 10px; flex-wrap:wrap; }
+.rfLog{
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--stroke2);
+  background: rgba(0,0,0,0.18);
+  font-size: 12px;
+  color: var(--muted);
+}

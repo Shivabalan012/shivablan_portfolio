@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 05 | CAN Bus IoT Gateway</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./project5.css" />
+</head>
+<body>
+
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <header class="pTop">
+    <a class="pBack mono" href="./index.html#projects">← back</a>
+    <!-- <div class="mono subtle">/ project_05</div> -->
+  </header>
+
+  <main class="pMain">
+
+    <!-- HERO -->
+    <section class="pHero">
+      <div class="pHero__left">
+        <!-- <div class="mono subtle">/ project_05</div> -->
+        <h1 class="pTitle">IoT Gateway – CAN Bus to Monitoring Platform</h1>
+
+        <p class="pLead subtle">
+          Developed firmware for an industrial <b>CAN-based IoT gateway</b> that collects data from CAN field devices
+          and forwards it to monitoring/cloud systems. Built for reliability, isolation, and continuous operation in
+          harsh industrial/automotive environments.
+        </p>
+
+        <div class="pTags">
+          <span class="chip">STM32</span>
+          <span class="chip">Embedded C</span>
+          <span class="chip">CAN (1 Mbps)</span>
+          <span class="chip">Gateway</span>
+          <span class="chip">Packet Framing</span>
+          <span class="chip">Monitoring / SCADA</span>
+        </div>
+
+        <div class="pCTA">
+          <a class="btn btn--primary" href="#demo">Live Animation</a>
+          <a class="btn btn--ghost" href="#features">Key Features</a>
+          <a class="btn btn--ghost" href="#highlights">Technical Highlights</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Animated Gateway -->
+      <div class="pHero__right" id="demo">
+        <div class="gwBox">
+          <div class="gwHead">
+            <span class="mono">GATEWAY_CONSOLE :: can_to_cloud</span>
+            <span class="runDot"><span class="dotLive"></span><span class="mono">RUN</span></span>
+          </div>
+
+          <div class="gwBody">
+            <div class="gwStage">
+              <!-- left node -->
+              <div class="gwNode">
+                <div class="gwNode__title mono">CAN Field Devices</div>
+                <div class="gwNode__sub subtle">Sensors • ECUs • Controllers</div>
+
+                <div class="gwMiniList mono" id="canInList">
+                  <!-- JS fills -->
+                </div>
+              </div>
+
+              <!-- bus lane -->
+              <div class="gwLane">
+                <div class="gwLane__label mono subtle">CAN BUS (1 Mbps)</div>
+                <div class="gwLine"></div>
+                <div class="gwDot gwDot--can" id="dotCan"></div>
+              </div>
+
+              <!-- center node -->
+              <div class="gwNode gwNode--center">
+                <div class="gwNode__title mono">Gateway MCU</div>
+                <div class="gwNode__sub subtle">Parse • Filter • Frame</div>
+
+                <div class="gwMiniPanel">
+                  <div class="miniRow"><span class="mono subtle">rx</span><span class="mono" id="rxCount">0</span></div>
+                  <div class="miniRow"><span class="mono subtle">tx</span><span class="mono" id="txCount">0</span></div>
+                  <div class="miniRow"><span class="mono subtle">err</span><span class="mono" id="errCount">0</span></div>
+                </div>
+
+                <div class="gwPipe mono subtle">
+                  isolate → buffer → forward
+                </div>
+              </div>
+
+              <!-- uplink lane -->
+              <div class="gwLane">
+                <div class="gwLane__label mono subtle">UPLINK</div>
+                <div class="gwLine"></div>
+                <div class="gwDot gwDot--cloud" id="dotCloud"></div>
+              </div>
+
+              <!-- right node -->
+              <div class="gwNode">
+                <div class="gwNode__title mono">Monitoring / Cloud</div>
+                <div class="gwNode__sub subtle">Dashboard • SCADA • IoT Server</div>
+
+                <div class="gwMiniList mono" id="cloudOutList">
+                  <!-- JS fills -->
+                </div>
+              </div>
+            </div>
+
+            <!-- large console log -->
+            <div class="gwLog mono" id="gwLog">
+              log: waiting CAN frames...
+            </div>
+
+            <div class="gwBtns">
+              <button class="btn btn--ghost" id="btnBurst" type="button">Burst Frames</button>
+              <button class="btn btn--ghost" id="btnPause" type="button">Pause</button>
+              <button class="btn btn--ghost" id="btnClear" type="button">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="pGrid">
+      <article class="pCard" id="features">
+        <h2 class="h2"><span class="mono">/</span> Key Features</h2>
+        <ul class="pList subtle">
+          <li>CAN bus communication support</li>
+          <li>Up to 1 Mbps CAN data rate</li>
+          <li>Industrial electrical isolation</li>
+          <li>Real-time data acquisition</li>
+          <li>Gateway architecture for IoT/cloud</li>
+          <li>Designed for harsh environments</li>
+          <li>Continuous operation reliability</li>
+        </ul>
+      </article>
+
+      <article class="pCard">
+        <h2 class="h2"><span class="mono">/</span> My Responsibilities</h2>
+        <ul class="pList subtle">
+          <li>Developed complete embedded firmware</li>
+          <li>Implemented CAN protocol handling</li>
+          <li>CAN frame receive/transmit logic</li>
+          <li>Data parsing and packet framing</li>
+          <li>Gateway data forwarding logic</li>
+          <li>Error handling and bus recovery</li>
+          <li>Real-time debugging and testing</li>
+          <li>Field validation</li>
+        </ul>
+      </article>
+
+      <article class="pCard">
+        <h2 class="h2"><span class="mono">/</span> Gateway Function</h2>
+        <div class="subtle" style="line-height:1.8">
+          <b>Collects CAN data from:</b><br/>
+          Sensors • Controllers • Automotive ECUs • Industrial Machines<br/><br/>
+          <b>Then forwards data to:</b><br/>
+          Monitoring System • IoT Server • Dashboard • SCADA
+        </div>
+      </article>
+
+      <article class="pCard" id="highlights">
+        <h2 class="h2"><span class="mono">/</span> Technical Highlights</h2>
+        <ul class="pList subtle">
+          <li><b>CAN:</b> standard CAN, 1 Mbps, multi-node support</li>
+          <li><b>Protection:</b> isolation, noise protection, stable operation</li>
+          <li><b>Architecture:</b> buffer → parse → forward (continuous loop)</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="pFooter mono subtle">
+      <span>© <span id="year"></span> Shiva • project_05</span>
+      <a href="./index.html#projects">back to projects</a>
+    </footer>
+
+  </main>
+
+  <script src="./project5.js"></script>
+</body>
+</html>

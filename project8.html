@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 8 | Online Salon Booking System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./project8.css" />
+</head>
+
+<body>
+  <!-- Ambient grid background -->
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html">
+      <span class="dot"></span>
+      <span class="brand__text mono">SHIVA • project_08</span>
+      <span class="brand__sub mono">Online Salon Booking System</span>
+    </a>
+
+    <div class="topActions">
+      <button id="toggleAdmin" class="btn btn--ghost">Admin View</button>
+      <button id="clearAll" class="btn btn--ghost">Clear</button>
+      <button id="exportCsv" class="btn btn--primary">Export CSV</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="heroLeft">
+        <div class="kicker mono subtle">/ booking_console</div>
+        <h1 class="title">Online Salon Booking</h1>
+        <p class="lead subtle">
+          Check slot availability, book appointments, prevent double booking,
+          and manage bookings like a digital schedule.
+        </p>
+
+        <div class="chips">
+          <span class="chip mono">HTML</span>
+          <span class="chip mono">CSS</span>
+          <span class="chip mono">MySQL (real)</span>
+          <span class="chip mono">Apache</span>
+          <span class="chip mono">Booking Logic</span>
+        </div>
+      </div>
+
+      <div class="heroRight panel">
+        <div class="panelHead">
+          <span class="mono">BOOKING_UI :: slot_scheduler</span>
+          <span class="status"><span class="statusDot"></span> RUN</span>
+        </div>
+
+        <div class="panelBody">
+          <div class="formCard">
+            <div class="formTitle mono">Customer Booking Form</div>
+
+            <form id="bookingForm" class="form">
+              <div class="row2">
+                <label>
+                  <span class="mono subtle">name</span>
+                  <input id="name" required placeholder="Customer name" />
+                </label>
+
+                <label>
+                  <span class="mono subtle">phone</span>
+                  <input id="phone" required placeholder="10-digit phone" />
+                </label>
+              </div>
+
+              <div class="row2">
+                <label>
+                  <span class="mono subtle">service</span>
+                  <select id="service">
+                    <option>Haircut</option>
+                    <option>Beard Trim</option>
+                    <option>Facial</option>
+                    <option>Hair Spa</option>
+                  </select>
+                </label>
+
+                <label>
+                  <span class="mono subtle">date</span>
+                  <input id="date" type="date" required />
+                </label>
+              </div>
+
+              <label>
+                <span class="mono subtle">selected slot</span>
+                <input id="slot" readonly placeholder="Click a slot below" />
+              </label>
+
+              <div class="actions">
+                <button class="btn btn--primary" type="submit">Book Slot</button>
+                <button class="btn btn--ghost" type="button" id="resetForm">Reset</button>
+              </div>
+
+              <div id="formMsg" class="mono subtle msg"></div>
+            </form>
+          </div>
+
+          <div class="slotCard">
+            <div class="slotHead">
+              <div class="mono">Time Slots</div>
+              <div class="mono subtle" id="slotHint">Select a date first</div>
+            </div>
+
+            <div id="slotGrid" class="slotGrid"></div>
+          </div>
+        </div>
+
+        <div class="panelFoot mono subtle" id="sysLog">
+          log: waiting for date selection...
+        </div>
+      </div>
+    </section>
+
+    <!-- Admin panel -->
+    <section id="adminPanel" class="admin hidden">
+      <div class="sectionHead">
+        <h2 class="h2 mono">/ admin_view</h2>
+        <p class="subtle">Bookings stored in demo DB (localStorage). In real project: MySQL.</p>
+      </div>
+
+      <div class="adminGrid">
+        <div class="panel">
+          <div class="panelHead mono">DB :: bookings_table</div>
+          <div class="panelBody">
+            <pre id="dbTable" class="dbTable">(DB empty)</pre>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panelHead mono">Stats</div>
+          <div class="panelBody stats">
+            <div class="stat">
+              <div class="mono subtle">records</div>
+              <div class="mono big" id="recCount">0</div>
+            </div>
+            <div class="stat">
+              <div class="mono subtle">blocked</div>
+              <div class="mono big" id="blkCount">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast mono">Booked!</div>
+  </main>
+
+  <script src="./project8.js"></script>
+</body>
+</html>

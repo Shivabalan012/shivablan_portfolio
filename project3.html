@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 03 | 16-CH Digital Input Module (Modbus + Ethernet)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Your main theme -->
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Project specific -->
+  <link rel="stylesheet" href="./project3.css" />
+</head>
+<body>
+
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <header class="pTop">
+    <a class="pBack mono" href="./index.html#projects">← back</a>
+    <div class="mono subtle">/ project_03</div>
+  </header>
+
+  <main class="pMain">
+
+    <!-- HERO -->
+    <section class="pHero">
+      <div class="pHero__left">
+        <div class="mono subtle">/ project_03</div>
+        <h1 class="pTitle">16-Channel Digital Input Module</h1>
+        <p class="pLead subtle">
+          Developed firmware for an industrial 16-channel digital input module with
+          <b>Modbus RTU (RS-485)</b> and <b>Ethernet TCP</b> communication.
+          Designed for factory automation & PLC integration with <b>opto-isolated inputs</b>
+          supporting <b>sink & source wiring modes</b>.
+        </p>
+
+        <div class="pTags">
+          <span class="chip">STM32</span>
+          <span class="chip">Embedded C</span>
+          <span class="chip">Modbus RTU</span>
+          <span class="chip">RS-485</span>
+          <span class="chip">Ethernet TCP/IP</span>
+          <span class="chip">Industrial IO</span>
+          <span class="chip">PLC / SCADA</span>
+          <span class="chip">EEPROM Backup</span>
+        </div>
+
+        <div class="pCTA">
+          <a class="btn btn--primary" href="#features">Key Features</a>
+          <a class="btn btn--ghost" href="#specs">Specifications</a>
+          <a class="btn btn--ghost" href="#resp">My Responsibilities</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Dual comms + EEPROM animation -->
+      <div class="pHero__right">
+        <div class="consoleBox">
+          <div class="consoleBox__head">
+            <span class="mono">IO_CONSOLE :: modbus + ethernet</span>
+            <span class="runDot"><span class="dotLive"></span><span class="mono">RUN</span></span>
+          </div>
+
+          <div class="consoleBox__body">
+            <div class="ioStage">
+              <canvas id="ioCanvas" class="ioCanvas"></canvas>
+
+              <div class="ioHud">
+                <div class="hudRow">
+                  <span class="mono subtle">inputs</span>
+                  <span class="mono" id="dinCount">16</span>
+                </div>
+                <div class="hudRow">
+                  <span class="mono subtle">mode</span>
+                  <span class="mono" id="wiringMode">SINK</span>
+                </div>
+                <div class="hudRow">
+                  <span class="mono subtle">modbus</span>
+                  <span class="mono" id="mbState">IDLE</span>
+                </div>
+                <div class="hudRow">
+                  <span class="mono subtle">ethernet</span>
+                  <span class="mono" id="ethState">LINK UP</span>
+                </div>
+                <div class="hudRow">
+                  <span class="mono subtle">eeprom</span>
+                  <span class="mono" id="eepState">BACKUP OK</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="consoleLog mono" id="ioLog">
+              log: scan=16ch • debounce=ON • opto=isolated • modbus=RTU • eth=TCP
+            </div>
+
+            <div class="miniBtns">
+              <button id="btnPoll" class="btn btn--ghost" type="button">Poll Modbus</button>
+              <button id="btnBackup" class="btn btn--ghost" type="button">EEPROM Backup</button>
+              <button id="btnClear" class="btn btn--ghost" type="button">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT GRID -->
+    <section class="pGrid">
+
+      <!-- Key Features -->
+      <article class="pCard" id="features">
+        <h2 class="h2"><span class="mono">/</span> Key Features</h2>
+        <ul class="pList subtle">
+          <li><b>16</b> digital input channels</li>
+          <li><b>12–24V</b> industrial input support</li>
+          <li><b>Sink & source</b> modes</li>
+          <li>Dry contact & active signal detection</li>
+          <li>2-wire and 3-wire sensor compatibility</li>
+          <li>Optocoupler isolation</li>
+          <li>Modbus RTU slave communication</li>
+          <li>Ethernet TCP support</li>
+          <li>DIN-rail industrial mounting</li>
+          <li>Double bus backplane redundancy</li>
+        </ul>
+      </article>
+
+      <!-- Responsibilities -->
+      <article class="pCard" id="resp">
+        <h2 class="h2"><span class="mono">/</span> My Responsibilities</h2>
+        <ul class="pList subtle">
+          <li>Developed complete embedded firmware</li>
+          <li>Implemented Modbus RTU slave protocol</li>
+          <li>Implemented Ethernet TCP communication</li>
+          <li>Digital input scanning & debounce logic</li>
+          <li>Sink/source detection logic</li>
+          <li>Opto-isolated input handling</li>
+          <li>Register mapping for Modbus</li>
+          <li>Slave ID configuration</li>
+          <li>UART + RS-485 driver handling</li>
+          <li>Testing with PLC/SCADA systems</li>
+          <li>Field debugging & validation</li>
+          <li><b>EEPROM backup</b> for configuration + counters</li>
+        </ul>
+      </article>
+
+      <!-- Specs -->
+      <article class="pCard" id="specs">
+        <h2 class="h2"><span class="mono">/</span> Technical Specifications</h2>
+
+        <div class="specGrid">
+          <div class="specBox">
+            <div class="mono subtle">Inputs</div>
+            <div class="specLine"><b>16 channels</b></div>
+            <div class="specLine">12–24V DC</div>
+            <div class="specLine">Dry contact / active input</div>
+            <div class="specLine">2-wire & 3-wire sensor</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">Isolation</div>
+            <div class="specLine"><b>Optocoupler</b> isolation</div>
+            <div class="specLine">Field ↔ logic protection</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">Communication</div>
+            <div class="specLine"><b>Modbus RTU</b> (RS-485)</div>
+            <div class="specLine">Slave addressing supported</div>
+            <div class="specLine"><b>Ethernet TCP</b> communication</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">Power</div>
+            <div class="specLine">Logic: 5V DC</div>
+            <div class="specLine">Field: 24V DC</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">Mechanical</div>
+            <div class="specLine">DIN-rail mount</div>
+            <div class="specLine">119 × 14 × 80 mm</div>
+            <div class="specLine">CE certified</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">EEPROM</div>
+            <div class="specLine"><b>Backup:</b> config + counters</div>
+            <div class="specLine">Restore after power cycle</div>
+            <div class="specLine">Write-rate safe (throttle)</div>
+          </div>
+        </div>
+
+        <div class="pMiniBox">
+          <div class="mono subtle">example register map (preview)</div>
+          <pre class="mono pCode" id="regPreview"></pre>
+        </div>
+      </article>
+
+      <!-- Technologies -->
+      <article class="pCard" id="tech">
+        <h2 class="h2"><span class="mono">/</span> Technologies Used</h2>
+        <ul class="pList subtle">
+          <li>STM32 firmware</li>
+          <li>Embedded C</li>
+          <li>Modbus RTU</li>
+          <li>RS-485</li>
+          <li>Ethernet TCP/IP</li>
+          <li>Industrial IO design</li>
+          <li>PLC integration</li>
+          <li>EEPROM config backup</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <footer class="pFooter mono subtle">
+      <span>© <span id="year"></span> Shiva • project_03</span>
+      <a href="./index.html#projects">back to projects</a>
+    </footer>
+
+  </main>
+
+  <script src="./project3.js"></script>
+</body>
+</html>

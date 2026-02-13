@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Embedded Software Engineer</title>
+  <meta name="description" content="Embedded Software Engineer portfolio — Lab Console theme." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- Ambient grid + scanlines -->
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <!-- LEFT SIDE -->
+    <div class="leftSide">
+      <a class="brand" href="#home" aria-label="Go to top">
+        <img src="./assets/hero-chip.png" alt="Embedded Chip" class="brand__img" />
+        <span class="brand__title">EMBEDDED DEVELOPER</span>
+      </a>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <nav class="nav">
+       <a href="#oscilloscope">Scope</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#timeline">Timeline</a>
+      <a href="#contact">Contact</a>
+     
+
+      <button id="themeBtn" class="btn btn--ghost" type="button" aria-label="Toggle theme">
+        Toggle
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero section">
+      <div class="hero__left">
+        <h1 class="title">
+          <span>SHIVA BALAN</span>
+          <span class="title__role">Embedded Software Engineer</span>
+        </h1>
+
+        <p class="lead">
+          I build reliable firmware + IoT pipelines — from <span class="mono">drivers</span> and
+          <span class="mono">RTOS</span> tasks to <span class="mono">MQTT</span> telemetry and
+          production-ready devices.
+        </p>
+
+        <div class="statusRow" role="list" aria-label="Tech status chips">
+          <span class="chip" role="listitem">STM32</span>
+          <span class="chip" role="listitem">FreeRTOS</span>
+          <span class="chip" role="listitem">MQTT</span>
+          <span class="chip" role="listitem">SPI / I2C / UART</span>
+          <span class="chip" role="listitem">Modbus</span>
+          <span class="chip" role="listitem">ThingsBoard</span>
+        </div>
+
+        <div class="hero__cta">
+          <a class="btn btn--primary" href="#projects">View Projects</a>
+          <a class="btn btn--secondary" href="./assets/Shiva_Embedded_CV.pdf" download>Download CV</a>
+        </div>
+
+        <div class="uptime">
+          <span class="mono subtle">uptime</span>
+          <span class="mono" id="uptime">00:00:00</span>
+          <span class="mono subtle">/ since</span>
+          <span class="mono" id="sinceYear">2019</span>
+        </div>
+      </div>
+
+      <div class="hero__right">
+        <div class="panel"></div>
+
+        <div class="badges">
+          <div class="badge">
+            <div class="badge__label mono subtle">focus</div>
+            <div class="badge__value">Firmware • IoT • Reliability</div>
+          </div>
+          <div class="badge">
+            <div class="badge__label mono subtle">available</div>
+            <div class="badge__value">Freelance • Full-time</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OSCILLOSCOPE -->
+    <section id="oscilloscope" class="section">
+      <div class="section__head">
+        <h2 class="h2"><span class="mono">/</span> Oscilloscope</h2>
+        <p class="subtle">Multi-protocol real-time signal view (SPI / I2C / UART / PWM).</p>
+      </div>
+
+      <div class="scopeWrap">
+        <div class="scopeDisplay">
+
+          <div class="channelGroup">
+            <div class="channelLabel ch1">
+              <span class="channelDot"></span>
+              <span class="mono">CH1:</span>&nbsp;SPI CLK (SD Card)
+            </div>
+            <canvas id="canvas1" class="scopeCanvas"></canvas>
+          </div>
+
+          <div class="channelGroup">
+            <div class="channelLabel ch2">
+              <span class="channelDot"></span>
+              <span class="mono">CH2:</span>&nbsp;I2C SDA (EEPROM/Display)
+            </div>
+            <canvas id="canvas2" class="scopeCanvas"></canvas>
+          </div>
+
+          <div class="channelGroup">
+            <div class="channelLabel ch3">
+              <span class="channelDot"></span>
+              <span class="mono">CH3:</span>&nbsp;UART TX (DWIN Display)
+            </div>
+            <canvas id="canvas3" class="scopeCanvas"></canvas>
+          </div>
+
+          <div class="channelGroup">
+            <div class="channelLabel ch4">
+              <span class="channelDot"></span>
+              <span class="mono">CH4:</span>&nbsp;PWM Signal
+            </div>
+            <canvas id="canvas4" class="scopeCanvas"></canvas>
+          </div>
+
+        </div>
+
+        <aside class="scopePanel">
+          <div class="panelBlock">
+            <div class="panelKey mono subtle">Status</div>
+            <div class="panelVal"><span class="pulseDot"></span>Acquiring</div>
+          </div>
+
+          <div class="panelBlock">
+            <div class="panelKey mono subtle">Sample Rate</div>
+            <div class="panelVal mono">1 MHz</div>
+          </div>
+
+          <div class="panelBlock">
+            <div class="panelKey mono subtle">Time/Div</div>
+            <div class="panelVal mono">10 µs</div>
+          </div>
+
+          <div class="panelBlock">
+            <div class="panelKey mono subtle">Volt/Div</div>
+            <div class="panelVal mono">1 V</div>
+          </div>
+
+          <div class="panelBlock">
+            <div class="panelKey mono subtle">Trigger</div>
+            <div class="panelVal mono">Auto</div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="protoGrid">
+        <div class="protoCard">
+          <div class="protoName">SPI Protocol</div>
+          <div class="protoDetails subtle">
+            <b>SD Card Interface</b><br />
+            Clock: 25 MHz<br />
+            MOSI/MISO Data<br />
+            Chip Select Control
+          </div>
+        </div>
+
+        <div class="protoCard">
+          <div class="protoName">I2C Protocol</div>
+          <div class="protoDetails subtle">
+            <b>EEPROM & Display</b><br />
+            Baud: 400 kHz<br />
+            SDA/SCL Lines<br />
+            Address: 0x50
+          </div>
+        </div>
+
+        <div class="protoCard">
+          <div class="protoName">UART Protocol</div>
+          <div class="protoDetails subtle">
+            <b>DWIN Display & RS485</b><br />
+            Baud: 115200<br />
+            8N1 Format<br />
+            Optional RTS/CTS
+          </div>
+        </div>
+
+        <div class="protoCard">
+          <div class="protoName">Timers & PWM</div>
+          <div class="protoDetails subtle">
+            <b>RTC & PWM Control</b><br />
+            PWM Freq: 20 kHz<br />
+            Variable Duty Cycle
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+     <!-- PROJECTS -->
+<section id="projects" class="section">
+  <div class="section__head">
+    <h2 class="h2"><span class="mono">/</span> Projects</h2>
+    <p class="subtle">Click a project to open full details.</p>
+  </div>
+
+  <div class="projectGrid">
+
+    <a class="projectCard" href="project.html">
+      <h3>POS Billing → MQTT → MySQL</h3>
+      <p>Publishes bill summary & items, stores in MySQL.</p>
+    </a>
+    
+
+    <a class="projectCard" href="project2.html">
+      <h3>15.6″ POS Billing System with Barcode & Cloud Backup</h3>
+      <p>Smart Barcode & Cloud Backup & Remote monitoring Application </p>
+    </a>
+
+    <a class="projectCard" href="project3.html">
+      <h3>16-CH Digital Input Module (Modbus + Ethernet)</h3>
+      <p>Opto-isolated sink/source inputs • PLC integration • EEPROM backup</p>
+    </a>
+
+    <a class="projectCard" href="project4.html">
+      <h3>16-CH Relay Output Module (Modbus + EEPROM Logging)</h3>
+      <p>Remote AC/DC load control • Event logging • PLC/SCADA ready</p>
+    </a>
+
+    <a class="projectCard" href="project5.html">
+      <h3>IoT Gateway – CAN Bus to Monitoring Platform</h3>
+      <p>CAN frames → Gateway MCU → Cloud/SCADA (animated pipeline)</p>
+    </a>
+    
+
+   <a class="projectCard" href="project6.html">
+  <h3>Bluetooth RC Car + Obstacle Detection</h3>
+  <p>HC-05 commands + ultrasonic auto-stop (animated control UI)</p>
+</a>
+
+
+   <a class="projectCard" href="project7.html">
+  <h3>RFID Attendance Management System</h3>
+  <p>Card tap → UID → UART/USB → Windows app → DB + reports (animated)</p>
+</a>
+
+    <a class="projectCard" href="project8.html">
+  <h3>Online Salon Booking System</h3>
+  <p>Time-slot booking with DB + admin view (demo UI).</p>
+</a>
+
+  </div>
+</section>
+
+
+<link rel="stylesheet" href="./project.css">
+<script src="./project.js"></script>
+
+
+    <!-- SKILLS -->
+   <section id="skills" class="section">
+  <div class="section__head">
+    <h2 class="h2"><span class="mono">/</span> Skills</h2>
+    <p class="subtle">Bus-map layout: communicate what you can wire up fast.</p>
+  </div>
+
+  <div class="skillsGrid">
+
+    <!-- LEFT: firmware_bus -->
+    <div class="bus">
+      <div class="bus__head">
+        <span class="mono">firmware_bus</span>
+        <span class="pill pill--ok">READY</span>
+      </div>
+
+      <div class="bus__lines">
+        <div class="bus__line">
+          <span class="bus__k mono">MCU</span>
+          <span class="bus__v">STM32 (F4/H7/G0), A5D2X, Arduino, N58</span>
+        </div>
+
+        <div class="bus__line">
+          <span class="bus__k mono">RTOS</span>
+          <span class="bus__v">FreeRTOS tasks, queues, timers</span>
+        </div>
+
+        <div class="bus__line">
+          <span class="bus__k mono">Drivers</span>
+          <span class="bus__v">SPI / I2C / UART / GPIO / DMA</span>
+        </div>
+
+        <div class="bus__line">
+          <span class="bus__k mono">Debug</span>
+          <span class="bus__v">UART logs, logic analyzer, scope</span>
+        </div>
+
+        <div class="bus__line">
+          <span class="bus__k mono">GUI</span>
+          <span class="bus__v">Qt (Qt Widgets / Qt Designer), Embedded UI Design</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: connectivity_bus -->
+    <div class="bus">
+      <div class="bus__head">
+        <span class="mono">connectivity_bus</span>
+        <span class="pill pill--warn">ACTIVE</span>
+      </div>
+
+      <div class="bus__lines">
+        <div class="bus__line">
+          <span class="bus__k mono">MQTT</span>
+          <span class="bus__v">Topics design, payload formats, retries</span>
+        </div>
+
+        <div class="bus__line">
+          <span class="bus__k mono">Protocols</span>
+          <span class="bus__v">Modbus RTU, custom serial, AT stacks, CAN</span>
+        </div>
+
+        <div class="bus__line">
+          <span class="bus__k mono">Cloud</span>
+          <span class="bus__v">ThingsBoard / REST / DB ingest</span>
+        </div>
+
+        <div class="bus__line">
+          <span class="bus__k mono">Data</span>
+          <span class="bus__v">CSV / SD, batching, idempotency</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- TIMELINE -->
+   <section id="timeline" class="section">
+      <div class="section__head">
+        <h2 class="h2"><span class="mono">/</span> Timeline</h2>
+        <p class="subtle">Firmware-release style journey (edit years + roles).</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="tl">
+          <div class="tl__mark"></div>
+          <div class="tl__body">
+            <div class="tl__top">
+              <span class="mono">v0.9</span>
+              <span class="tl__date mono subtle">2022</span>
+            </div>
+            <div class="tl__title">Started WEB DEVELOPER journey</div>
+            <div class="tl__desc subtle">Built a frontend salon appointment booking UI (services, slots, booking flow, admin view).</div>
+          </div>
+        </li>
+  <li class="tl">
+          <div class="tl__mark"></div>
+          <div class="tl__body">
+            <div class="tl__top">
+              <span class="mono">v2.0</span>
+              <span class="tl__date mono subtle">2023</span>
+            </div>
+            <div class="tl__title">Started embedded journey</div>
+            <div class="tl__desc subtle">Microcontrollers, basics of drivers and serial comms.</div>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl__mark"></div>
+          <div class="tl__body">
+            <div class="tl__top">
+              <span class="mono">v2.1</span>
+              <span class="tl__date mono subtle">2024</span>
+            </div>
+            <div class="tl__title">IoT + MQTT projects</div>
+            <div class="tl__desc subtle">Telemetry, topic structure, cloud dashboards and DB storage.</div>
+          </div>
+        </li>
+  <li class="tl">
+          <div class="tl__mark"></div>
+          <div class="tl__body">
+            <div class="tl__top">
+              <span class="mono">v2.2</span>
+              <span class="tl__date mono subtle">2024</span>
+            </div>
+            <div class="tl__title">HC_05 RC Car projects</div>
+            <div class="tl__desc subtle">Interfacing A5d2x board and L298N.</div>
+          </div>
+        </li>
+        <li class="tl">
+          <div class="tl__mark"></div>
+          <div class="tl__body">
+            <div class="tl__top">
+              <span class="mono">v1.3</span>
+              <span class="tl__date mono subtle">2025</span>
+            </div>
+            <div class="tl__title">Production-ready POS + Industrial features</div>
+            <div class="tl__desc subtle">Robust payload formatting, retries, multi-device separation, diagnostics.</div>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="section__head">
+        <h2 class="h2"><span class="mono">/</span> Contact</h2>
+        <p class="subtle">UART7 WILL (RX/TX) DATA.</p>
+      </div>
+
+      <div class="contactGrid">
+        <div class="console">
+          <div class="console__head mono">UART7 @ 115200</div>
+          <div class="console__body">
+            <div class="prompt mono">&gt; send_message</div>
+
+            <form id="contactForm" class="form">
+              <label>
+                <span class="mono subtle">name</span>
+                <input name="name" placeholder="Your name" required />
+              </label>
+
+              <label>
+                <span class="mono subtle">email</span>
+                <input name="email" type="email" placeholder="you@domain.com" required />
+              </label>
+
+              <label>
+                <span class="mono subtle">message</span>
+                <textarea name="message" rows="5" placeholder="What can we build?" required></textarea>
+              </label>
+
+              <div class="form__row">
+                <button class="btn btn--primary" type="submit">Transmit</button>
+                <button class="btn btn--ghost" type="reset">Clear</button>
+              </div>
+
+              <div id="formStatus" class="mono subtle" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <div class="links">
+          <a class="linkCard" href="mailto:shivaramesh2002@gmail.com">
+            <div class="linkCard__k mono subtle">email</div>
+            <div class="linkCard__v">shivaramesh2002@gmail.com</div>
+          </a>
+
+          <a class="linkCard" href="https://github.com/Shivabalan012" target="_blank" rel="noopener">
+            <div class="linkCard__k mono subtle">github</div>
+            <div class="linkCard__v">github.com/Shivabalan012</div>
+          </a>
+
+          <a class="linkCard" href="https://www.linkedin.com/in/shivabalan-313066303/" target="_blank" rel="noopener">
+            <div class="linkCard__k mono subtle">linkedin</div>
+            <div class="linkCard__v">linkedin.com/in/shivabalan-313066303</div>
+          </a>
+
+          <div class="linkCard">
+            <div class="linkCard__k mono subtle">location</div>
+            <div class="linkCard__v">India</div>
+          </div>
+
+          <div class="miniNote subtle">
+            TAMIL NADU 
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer mono subtle">
+      <span>© <span id="year"></span> Shiva • Built like firmware: stable, fast.</span>
+      <span class="sep">•</span>
+      <a href="#home">top</a>
+    </footer>
+  </main>
+
+  <!-- ✅ EmailJS (must be BEFORE script.js) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script src="./script.js"></script>
+</body>
+</html>

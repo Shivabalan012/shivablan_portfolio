@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 04 | 16-CH Relay DO (Modbus + EEPROM Logging)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./project4.css" />
+</head>
+<body>
+
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <header class="pTop">
+    <a class="pBack mono" href="./index.html#projects">← back</a>
+    <div class="mono subtle">/ project_04</div>
+  </header>
+
+  <main class="pMain">
+
+    <section class="pHero">
+      <div class="pHero__left">
+        <div class="mono subtle">/ project_04</div>
+        <h1 class="pTitle">16-Channel Digital Output Module (Relay)</h1>
+        <p class="pLead subtle">
+          Developed firmware for an industrial <b>16-channel relay digital output module</b> with
+          <b>Modbus RTU</b> communication and <b>EEPROM data logging</b>. Designed for PLC/SCADA
+          automation to control AC/DC loads and store output status/events for monitoring & reporting.
+        </p>
+
+        <div class="pTags">
+          <span class="chip">STM32</span>
+          <span class="chip">Embedded C</span>
+          <span class="chip">Modbus RTU</span>
+          <span class="chip">RS-485</span>
+          <span class="chip">EEPROM Logging</span>
+          <span class="chip">PLC / SCADA</span>
+        </div>
+
+        <div class="pCTA">
+          <a class="btn btn--primary" href="#demo">Relay Demo</a>
+          <a class="btn btn--ghost" href="#features">Key Features</a>
+          <a class="btn btn--ghost" href="#specs">Specifications</a>
+        </div>
+      </div>
+
+      <div class="pHero__right">
+        <div class="consoleBox">
+          <div class="consoleBox__head">
+            <span class="mono">RELAY_CONSOLE :: rs485_modbus</span>
+            <span class="runDot"><span class="dotLive"></span><span class="mono">RUN</span></span>
+          </div>
+
+          <div class="consoleBox__body">
+
+            <div class="relayStage" id="demo">
+              <div class="relayPanel">
+                <div class="relayHead">
+                  <div class="mono subtle">slave_id</div>
+                  <input id="slaveId" class="relayInput mono" value="1" maxlength="3" />
+                  <div class="mono subtle">fn</div>
+                  <div class="pill pill--ok mono">05</div>
+                  <div class="mono subtle">coil_base</div>
+                  <div class="pill mono">0001</div>
+                </div>
+
+                <div class="relayGrid" id="relayGrid">
+                  <!-- created by JS -->
+                </div>
+
+                <div class="relayBtns">
+                  <button id="btnAllOn" class="btn btn--ghost" type="button">All ON</button>
+                  <button id="btnAllOff" class="btn btn--ghost" type="button">All OFF</button>
+                  <button id="btnClearLog" class="btn btn--ghost" type="button">Clear Log</button>
+                </div>
+              </div>
+
+              <div class="framePanel">
+                <div class="frameTitle mono">RS-485 Frame</div>
+
+                <div class="frameBox mono" id="frameHex">
+                  click relay to generate frame...
+                </div>
+
+                <div class="frameDecode" id="frameDecode">
+                  <div class="decodeRow"><span class="mono subtle">slave</span><span class="mono" id="dSlave">--</span></div>
+                  <div class="decodeRow"><span class="mono subtle">function</span><span class="mono" id="dFn">--</span></div>
+                  <div class="decodeRow"><span class="mono subtle">coil</span><span class="mono" id="dCoil">--</span></div>
+                  <div class="decodeRow"><span class="mono subtle">value</span><span class="mono" id="dVal">--</span></div>
+                  <div class="decodeRow"><span class="mono subtle">crc</span><span class="mono" id="dCrc">--</span></div>
+                </div>
+
+                <div class="eepromTitle mono">EEPROM Event Log</div>
+                <div class="eepromBox mono" id="eepromLog"></div>
+
+                <div class="frameActions">
+                  <button id="btnReadLog" class="btn btn--secondary" type="button">Read Logs via Modbus</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="consoleLog mono" id="sysLog">
+              log: 16 relays • write_single_coil=05 • eeprom=enabled • rs485=active
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pGrid">
+      <article class="pCard" id="features">
+        <h2 class="h2"><span class="mono">/</span> Key Features</h2>
+        <ul class="pList subtle">
+          <li>16 relay output channels</li>
+          <li>Potential-free relay contacts</li>
+          <li>AC/DC load control support</li>
+          <li>2A resistive / inductive load</li>
+          <li>LED status for each channel</li>
+          <li>Modbus RTU slave communication</li>
+          <li>EEPROM data storage</li>
+          <li>Remote database monitoring</li>
+          <li>DIN-rail industrial design</li>
+        </ul>
+      </article>
+
+      <article class="pCard">
+        <h2 class="h2"><span class="mono">/</span> My Responsibilities</h2>
+        <ul class="pList subtle">
+          <li>Developed complete firmware</li>
+          <li>Implemented Modbus RTU slave protocol</li>
+          <li>Relay control logic for 16 channels</li>
+          <li>EEPROM data storage handling</li>
+          <li>Stored output status & event logs</li>
+          <li>Database synchronization support</li>
+          <li>DIP-switch address configuration</li>
+          <li>RS-485 communication driver</li>
+          <li>Hardware bring-up and testing</li>
+          <li>PLC/SCADA integration testing</li>
+        </ul>
+      </article>
+
+      <article class="pCard">
+        <h2 class="h2"><span class="mono">/</span> Data Logging & Database</h2>
+        <ul class="pList subtle">
+          <li>Stored relay ON/OFF status in EEPROM</li>
+          <li>Logged events for monitoring</li>
+          <li>Data readable via Modbus registers</li>
+          <li>Data available for external dashboard</li>
+          <li>Ensured non-volatile storage during power loss</li>
+        </ul>
+      </article>
+
+      <article class="pCard" id="specs">
+        <h2 class="h2"><span class="mono">/</span> Technical Specifications</h2>
+
+        <div class="specGrid">
+          <div class="specBox">
+            <div class="mono subtle">Outputs</div>
+            <div class="specLine"><b>16 relay outputs</b></div>
+            <div class="specLine">Potential-free contacts</div>
+            <div class="specLine">250VAC / 30VDC max</div>
+            <div class="specLine">2A load capacity</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">Communication</div>
+            <div class="specLine"><b>Modbus RTU</b></div>
+            <div class="specLine">RS-485</div>
+            <div class="specLine">Slave addressing via DIP</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">Power</div>
+            <div class="specLine">24V DC field power</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">Isolation</div>
+            <div class="specLine">Relay isolation field ↔ logic</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">Mechanical</div>
+            <div class="specLine">DIN-rail mount</div>
+            <div class="specLine">CE certified</div>
+          </div>
+
+          <div class="specBox">
+            <div class="mono subtle">EEPROM</div>
+            <div class="specLine"><b>Event log</b> + last status</div>
+            <div class="specLine">Power-loss safe restore</div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="pFooter mono subtle">
+      <span>© <span id="year"></span> Shiva • project_04</span>
+      <a href="./index.html#projects">back to projects</a>
+    </footer>
+
+  </main>
+
+  <script src="./project4.js"></script>
+</body>
+</html>

@@ -1,0 +1,256 @@
+(function () {
+  // ===== Footer year (optional) =====
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // ===== Buttons =====
+  const btnTap = document.getElementById("btnTap");
+  const btnRandom = document.getElementById("btnRandom");
+  const btnReport = document.getElementById("btnReport");
+  const btnClear = document.getElementById("btnClear");
+
+  // ===== UI elements =====
+  const card = document.getElementById("rfCard");
+  const cardUidEl = document.getElementById("cardUid");
+  const led = document.getElementById("led");
+  const buzz = document.getElementById("buzz");
+
+  const rfDot = document.getElementById("rfDot");
+  const rfPacket = document.getElementById("rfPacket");
+  const rfLog = document.getElementById("rfLog");
+
+  const rfTable = document.getElementById("rfTable");
+  const recCount = document.getElementById("recCount");
+  const blkCount = document.getElementById("blkCount");
+
+  // ===== "DB" =====
+  const db = []; // {uid, name, ts, mode}
+  const lastSeen = new Map(); // uid -> ms
+  let blocked = 0;
+
+  // ===== 3 Fixed cards (Tap rotates these) =====
+  const fixedCards = [
+    { uid: "04 A1 2B 9C", name: "SHIVA" },
+    { uid: "12 9F 33 0A", name: "KUMAR" },
+    { uid: "7D 44 10 B2", name: "ARUN" },
+  ];
+  let currentIndex = 0;
+
+  // ===== Current UID default =====
+  let currentUid = fixedCards[0].uid;
+
+  // ===== Helpers =====
+  function nowStr() {
+    const d = new Date();
+    return d.toLocaleString();
+  }
+
+  function log(text) {
+    if (rfLog) rfLog.textContent = `log: ${text}`;
+  }
+
+  function setCounts() {
+    if (recCount) recCount.textContent = String(db.length);
+    if (blkCount) blkCount.textContent = String(blocked);
+  }
+
+  function renderTable() {
+    if (!rfTable) return;
+
+    if (db.length === 0) {
+      rfTable.textContent = "(DB empty)\n";
+      setCounts();
+      return;
+    }
+
+    const last10 = db.slice(-10);
+    rfTable.textContent = last10
+      .map((r, i) => {
+        const idx = db.length - (last10.length - i);
+        return `${String(idx).padStart(3, "0")} | ${r.ts} | ${r.uid.padEnd(
+          11
+        )} | ${r.name.padEnd(6)} | ${r.mode}`;
+      })
+      .join("\n");
+
+    rfTable.scrollTop = rfTable.scrollHeight;
+    setCounts();
+  }
+
+  function randUid() {
+    const b = () =>
+      Math.floor(Math.random() * 256)
+        .toString(16)
+        .toUpperCase()
+        .padStart(2, "0");
+    return `${b()} ${b()} ${b()} ${b()}`;
+  }
+
+  function setCardUid(uid) {
+    currentUid = uid;
+    if (cardUidEl) cardUidEl.textContent = `UID: ${uid} ----`;
+  }
+
+  function pulse(color) {
+    if (!led || !buzz) return;
+
+    led.style.background = color;
+    led.style.boxShadow = `0 0 14px ${color}`;
+    buzz.style.opacity = "1";
+
+    setTimeout(() => {
+      led.style.background = "rgba(255,255,255,0.12)";
+      led.style.boxShadow = "0 0 0 rgba(0,0,0,0)";
+      buzz.style.opacity = "0.75";
+    }, 380);
+  }
+
+  function pulseOk() {
+    pulse("rgba(86,240,165,0.95)");
+  }
+
+  function pulseBlock() {
+    pulse("rgba(255,107,107,0.95)");
+  }
+
+  function animateDot() {
+    if (!rfDot) return;
+    const lane = rfDot.parentElement;
+    if (!lane) return;
+
+    const start = 12;
+    const end = lane.clientWidth - 22;
+
+    rfDot.style.left = start + "px";
+    rfDot.style.opacity = "1";
+
+    const t0 = performance.now();
+    const dur = 520;
+
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      rfDot.style.left = start + (end - start) * p + "px";
+      rfDot.style.opacity = String(0.25 + (1 - p) * 0.75);
+      if (p < 1) requestAnimationFrame(step);
+      else rfDot.style.opacity = "0";
+    }
+    requestAnimationFrame(step);
+  }
+
+  function buildPacket(uid) {
+    return `TX: UID=${uid}; TS=${new Date().toISOString()};`;
+  }
+
+  // Duplicate block: same UID within 10 seconds
+  function isDuplicate(uid) {
+    const ms = Date.now();
+    const last = lastSeen.get(uid);
+    if (last && ms - last < 10000) return true;
+    lastSeen.set(uid, ms);
+    return false;
+  }
+
+  function lookupName(uid) {
+    const found = fixedCards.find((c) => c.uid === uid);
+    return found ? found.name : "USER";
+  }
+
+  function markAttendance(uid) {
+    const last = [...db].reverse().find((r) => r.uid === uid);
+    const mode = last && last.mode === "ENTRY" ? "EXIT" : "ENTRY";
+
+    db.push({
+      uid,
+      name: lookupName(uid),
+      ts: nowStr(),
+      mode,
+    });
+
+    renderTable();
+  }
+
+  // ===== MAIN TAP FLOW (Rotates 3 IDs) =====
+  function tapFlow() {
+    if (!card) return;
+
+    // Pick next fixed card
+    const cardData = fixedCards[currentIndex];
+    currentIndex = (currentIndex + 1) % fixedCards.length;
+
+    setCardUid(cardData.uid);
+
+    // Animate card tap
+    card.style.transform = "translate(120px, 80px) rotate(4deg)";
+    setTimeout(() => {
+      card.style.transform = "translate(0,0) rotate(0deg)";
+    }, 420);
+
+    // Packet display
+    const packet = buildPacket(currentUid);
+    if (rfPacket) rfPacket.textContent = packet;
+
+    animateDot();
+
+    // PC receives after delay
+    setTimeout(() => {
+      if (isDuplicate(currentUid)) {
+        blocked++;
+        pulseBlock();
+        log(`duplicate blocked • UID=${currentUid}`);
+        renderTable();
+        return;
+      }
+
+      pulseOk();
+      markAttendance(currentUid);
+      log(`attendance saved • UID=${currentUid} • ${cardData.name}`);
+    }, 520);
+  }
+
+  // ===== Events =====
+  btnTap?.addEventListener("click", tapFlow);
+
+  btnRandom?.addEventListener("click", () => {
+    // This just changes UID on card (doesn't auto save)
+    setCardUid(randUid());
+    log(`random card set • UID=${currentUid}`);
+  });
+
+  btnClear?.addEventListener("click", () => {
+    db.length = 0;
+    blocked = 0;
+    lastSeen.clear();
+    if (rfPacket) rfPacket.textContent = "TX: (idle)";
+    log("database cleared");
+    renderTable();
+  });
+
+  btnReport?.addEventListener("click", () => {
+    if (db.length === 0) {
+      log("no records • cannot generate report");
+      return;
+    }
+
+    const header = "timestamp,uid,name,mode\n";
+    const lines = db
+      .map((r) => `"${r.ts}","${r.uid}","${r.name}","${r.mode}"`)
+      .join("\n");
+
+    const csv = header + lines;
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "attendance_report.csv";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    log("report generated • downloaded CSV");
+  });
+
+  // ===== Init =====
+  setCardUid(currentUid);
+  renderTable();
+  log("waiting card tap...");
+})();

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 06 | Bluetooth RC Car + Obstacle Detection</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./project6.css" />
+</head>
+<body>
+
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <header class="pTop">
+    <a class="pBack mono" href="./index.html#projects">← back</a>
+    <div class="mono subtle">/ project_06</div>
+  </header>
+
+  <main class="pMain">
+
+    <section class="pHero">
+      <div class="pHero__left">
+        <div class="mono subtle">/ project_06</div>
+        <h1 class="pTitle">🤖 Bluetooth RC Car with Obstacle Detection</h1>
+
+        <p class="pLead subtle">
+          Developed a Bluetooth-controlled RC car on Linux-based embedded board (<b>RBA5D2X</b>) using <b>Python</b>.
+          Wireless control via <b>HC-05</b> + ultrasonic obstacle detection for safety auto-stop.
+        </p>
+
+        <div class="pTags">
+          <span class="chip">Embedded Linux</span>
+          <span class="chip">Python</span>
+          <span class="chip">MRAA GPIO</span>
+          <span class="chip">HC-05 Bluetooth</span>
+          <span class="chip">Ultrasonic</span>
+          <span class="chip">Robotics</span>
+        </div>
+
+        <div class="pCTA">
+          <a class="btn btn--primary" href="#demo">Control UI</a>
+          <a class="btn btn--ghost" href="#features">Key Features</a>
+          <a class="btn btn--ghost" href="#working">Working Principle</a>
+        </div>
+      </div>
+
+      <div class="pHero__right" id="demo">
+        <div class="rcBox">
+          <div class="rcHead">
+            <span class="mono">RC_CONSOLE :: bluetooth_hc05</span>
+            <span class="runDot"><span class="dotLive"></span><span class="mono">RUN</span></span>
+          </div>
+
+          <div class="rcBody">
+            <div class="rcStage">
+              <!-- LEFT: Control pad -->
+              <div class="rcControls">
+                <div class="rcBlockTitle mono">CONTROL PAD</div>
+
+                <div class="pad">
+                  <button class="padBtn" data-cmd="F">▲</button>
+                  <div class="padRow">
+                    <button class="padBtn" data-cmd="L">◀</button>
+                    <button class="padBtn stop" data-cmd="S">■</button>
+                    <button class="padBtn" data-cmd="R">▶</button>
+                  </div>
+                  <button class="padBtn" data-cmd="B">▼</button>
+                </div>
+
+                <div class="rcInfo">
+                  <div class="infoRow"><span class="mono subtle">link</span><span class="mono" id="btLink">HC-05: CONNECTED</span></div>
+                  <div class="infoRow"><span class="mono subtle">mode</span><span class="mono" id="mode">MANUAL</span></div>
+                  <div class="infoRow"><span class="mono subtle">distance</span><span class="mono" id="dist">-- cm</span></div>
+                  <div class="infoRow"><span class="mono subtle">safety</span><span class="mono" id="safety">ARMED</span></div>
+                </div>
+
+                <div class="rcToggles">
+                  <button class="btn btn--ghost" id="btnObstacle" type="button">Toggle Obstacle</button>
+                  <button class="btn btn--ghost" id="btnReset" type="button">Reset</button>
+                </div>
+              </div>
+
+              <!-- RIGHT: Car animation + console -->
+              <div class="rcSim">
+                <div class="rcBlockTitle mono">LIVE GRID</div>
+
+                <div class="gridWrap" aria-label="RC car simulation grid">
+                  <div class="obstacle" id="obstacle"></div>
+                  <div class="car" id="car" aria-label="Car"></div>
+                </div>
+
+                <div class="rcBlockTitle mono" style="margin-top:12px;">BLUETOOTH TX (UART)</div>
+                <div class="rcConsole mono" id="txLog">ready: press buttons to send commands...</div>
+
+                <div class="rcHint subtle">
+                  Auto-stop triggers when distance &lt; <b>10 cm</b> (simulated).
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rcFoot mono subtle" id="sysLog">
+            log: linux gpio • mraa • hc-05 • ultrasonic safety enabled
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pGrid">
+      <article class="pCard" id="features">
+        <h2 class="h2"><span class="mono">/</span> Key Features</h2>
+        <ul class="pList subtle">
+          <li>Bluetooth control via HC-05 module</li>
+          <li>Forward / reverse / left / right movement control</li>
+          <li>Ultrasonic obstacle detection</li>
+          <li>Auto-stop when obstacle &lt; 10 cm</li>
+          <li>Python GPIO control using MRAA library</li>
+          <li>Linux-based embedded system</li>
+          <li>Safe navigation logic</li>
+        </ul>
+      </article>
+
+      <article class="pCard">
+        <h2 class="h2"><span class="mono">/</span> My Responsibilities</h2>
+        <ul class="pList subtle">
+          <li>Developed Python control application</li>
+          <li>Implemented Bluetooth command parsing</li>
+          <li>Motor driver GPIO control using MRAA</li>
+          <li>Ultrasonic sensor integration</li>
+          <li>Obstacle detection logic & auto-stop</li>
+          <li>Linux GPIO debugging</li>
+          <li>Hardware testing and tuning</li>
+        </ul>
+      </article>
+
+      <article class="pCard" id="working">
+        <h2 class="h2"><span class="mono">/</span> Working Principle</h2>
+        <div class="subtle" style="line-height:1.85">
+          1) User sends movement commands via Bluetooth<br/>
+          2) Linux board receives command (HC-05 UART)<br/>
+          3) Python script drives motors using GPIO (MRAA)<br/>
+          4) Ultrasonic sensor continuously measures distance<br/>
+          5) If obstacle &lt; 10 cm → car stops automatically
+        </div>
+      </article>
+
+      <article class="pCard">
+        <h2 class="h2"><span class="mono">/</span> Outcome</h2>
+        <ul class="pList subtle">
+          <li>Fully functional Bluetooth RC car</li>
+          <li>Real-time obstacle avoidance (auto-stop safety)</li>
+          <li>Stable wireless control</li>
+          <li>Great demo for Linux-based embedded control</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="pFooter mono subtle">
+      <span>© <span id="year"></span> Shiva • project_06</span>
+      <a href="./index.html#projects">back to projects</a>
+    </footer>
+
+  </main>
+
+  <script src="./project6.js"></script>
+</body>
+</html>

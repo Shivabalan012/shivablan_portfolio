@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 07 | RFID Attendance System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./project7.css" />
+</head>
+<body>
+
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <header class="pTop">
+    <a class="pBack mono" href="./index.html#projects">← back</a>
+    <div class="mono subtle">/ project_07</div>
+  </header>
+
+  <main class="pMain">
+
+    <section class="pHero">
+      <div class="pHero__left">
+        <div class="mono subtle">/ project_07</div>
+        <h1 class="pTitle">📛 RFID Attendance Management System</h1>
+
+        <p class="pLead subtle">
+          Real-time RFID attendance system: card tap → UID read by MCU → sent to Windows app via UART/USB →
+          stored with timestamp in database → reports/export.
+        </p>
+
+        <div class="pTags">
+          <span class="chip">Embedded C</span>
+          <span class="chip">RFID (MFRC522)</span>
+          <span class="chip">UART / USB</span>
+          <span class="chip">Windows App</span>
+          <span class="chip">Database</span>
+          <span class="chip">CSV / Excel Export</span>
+        </div>
+
+        <div class="pCTA">
+          <a class="btn btn--primary" href="#demo">Live Animation</a>
+          <a class="btn btn--ghost" href="#features">Features</a>
+          <a class="btn btn--ghost" href="#working">Working Principle</a>
+        </div>
+      </div>
+
+      <div class="pHero__right" id="demo">
+        <div class="rfBox">
+          <div class="rfHead">
+            <span class="mono">ATTEND_CONSOLE :: rfid_uart_logger</span>
+            <span class="runDot"><span class="dotLive"></span><span class="mono">RUN</span></span>
+          </div>
+
+          <div class="rfBody">
+            <div class="rfFlow">
+
+              <!-- RFID side -->
+              <div class="rfNode">
+                <div class="rfNode__title mono">RFID Reader</div>
+                <div class="rfNode__sub subtle">MFRC522 • UID read</div>
+
+                <div class="rfTapArea">
+                  <div class="rfCard" id="rfCard">
+                    <div class="rfCard__k mono subtle">CARD</div>
+                    <div class="rfCard__uid mono" id="cardUid">UID: ---- ---- ---- ----</div>
+                  </div>
+
+                  <div class="rfReader" id="rfReader">
+                    <div class="rfReader__top mono">READER</div>
+                    <div class="rfReader__led" id="led"></div>
+                    <div class="rfReader__buzz mono" id="buzz">BUZZ</div>
+                  </div>
+                </div>
+
+                <div class="rfBtns">
+                  <button class="btn btn--ghost" id="btnTap" type="button">Tap Card</button>
+                  <button class="btn btn--ghost" id="btnRandom" type="button">Random UID</button>
+                </div>
+              </div>
+
+              <!-- UART lane -->
+              <div class="rfLane">
+                <div class="rfLane__label mono subtle">UART / USB SERIAL</div>
+                <div class="rfLine"></div>
+                <div class="rfDot" id="rfDot"></div>
+                <div class="rfPacket mono" id="rfPacket">TX: (idle)</div>
+              </div>
+
+              <!-- Windows side -->
+              <div class="rfNode rfNode--pc">
+                <div class="rfNode__title mono">Windows App</div>
+                <div class="rfNode__sub subtle">Serial RX • DB insert • Report</div>
+
+                <div class="rfStats">
+                  <div class="stRow"><span class="mono subtle">records</span><span class="mono" id="recCount">0</span></div>
+                  <div class="stRow"><span class="mono subtle">blocked</span><span class="mono" id="blkCount">0</span></div>
+                </div>
+
+                <div class="rfTable mono" id="rfTable">
+                  <!-- JS fills -->
+                </div>
+
+                <div class="rfBtns">
+                  <button class="btn btn--ghost" id="btnReport" type="button">Generate Report (CSV)</button>
+                  <button class="btn btn--ghost" id="btnClear" type="button">Clear DB</button>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="rfLog mono" id="rfLog">
+              log: waiting card tap...
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pGrid">
+      <article class="pCard" id="features">
+        <h2 class="h2"><span class="mono">/</span> System Features</h2>
+        <ul class="pList subtle">
+          <li>RFID card detection + UID reading</li>
+          <li>Real-time attendance marking</li>
+          <li>Automatic date & time logging</li>
+          <li>USB/UART communication to Windows</li>
+          <li>Database storage + viewer</li>
+          <li>Duplicate entry prevention</li>
+          <li>Report generation + CSV/Excel export</li>
+          <li>Entry/Exit tracking (optional)</li>
+        </ul>
+      </article>
+
+      <article class="pCard" id="working">
+        <h2 class="h2"><span class="mono">/</span> Working Principle</h2>
+        <div class="subtle" style="line-height:1.85">
+          1) User taps RFID card<br/>
+          2) Reader reads UID<br/>
+          3) MCU receives UID and formats packet<br/>
+          4) Sends UID to PC via UART/USB<br/>
+          5) Windows app checks DB → inserts with timestamp<br/>
+          6) Reports generated daily (CSV/Excel)
+        </div>
+      </article>
+
+      <article class="pCard">
+        <h2 class="h2"><span class="mono">/</span> Hardware & Software</h2>
+        <div class="subtle" style="line-height:1.85">
+          <b>Hardware:</b> MCU (STM32/Arduino), MFRC522, RFID tags, USB/UART, PC (Windows)<br/>
+          <b>Software:</b> Windows app (Serial RX), Database (SQLite/MySQL), Report export
+        </div>
+      </article>
+
+      <article class="pCard">
+        <h2 class="h2"><span class="mono">/</span> My Responsibilities</h2>
+        <ul class="pList subtle">
+          <li>RFID read + UID processing firmware</li>
+          <li>Serial communication protocol</li>
+          <li>Windows data logging integration</li>
+          <li>Database storage handling</li>
+          <li>Testing, debugging, validation</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer class="pFooter mono subtle">
+      <span>© <span id="year"></span> Shiva • project_07</span>
+      <a href="./index.html#projects">back to projects</a>
+    </footer>
+
+  </main>
+
+  <script src="./project7.js"></script>
+</body>
+</html>

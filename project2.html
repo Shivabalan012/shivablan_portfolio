@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 02 | POS + Barcode + Cloud Backup</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Use your main styles if you want same theme -->
+  <link rel="stylesheet" href="./styles.css" />
+  <!-- Project-specific -->
+  <link rel="stylesheet" href="./project2.css" />
+</head>
+<body>
+
+  <!-- Background like your portfolio -->
+  <div class="bg">
+    <div class="grid"></div>
+    <div class="scanlines"></div>
+    <div class="glow"></div>
+  </div>
+
+  <!-- Simple top line (optional) -->
+  <header class="pTop">
+    <a class="pBack mono" href="./index.html#projects">← back</a>
+    <div class="mono subtle">/ project_02</div>
+  </header>
+
+  <main class="pMain">
+
+    <!-- HERO -->
+    <section class="pHero">
+      <div class="pHero__left">
+        <div class="mono subtle">/ project_02</div>
+        <h1 class="pTitle">15.6″ POS Billing System with Barcode & Cloud Backup</h1>
+        <p class="pLead subtle">
+          Developed firmware for an industrial 15.6″ POS billing system using <b>STM32H750</b> with
+          <b>DWIN UART display</b>, integrated <b>barcode scanner</b>, and <b>MQTT cloud backup</b>.
+          Supports high-speed retail billing + remote monitoring via server dashboard.
+        </p>
+
+        <div class="pTags">
+          <span class="chip">STM32H750VBT6</span>
+          <span class="chip">Embedded C</span>
+          <span class="chip">DWIN UART</span>
+          <span class="chip">MQTT</span>
+          <span class="chip">M58 Board</span>
+          <span class="chip">Qt Dashboard</span>
+          <span class="chip">UART / RS232 / USB</span>
+          <span class="chip">Thermal Printer</span>
+        </div>
+
+        <div class="pCTA">
+          <a class="btn btn--primary" href="#tech">Technologies</a>
+          <a class="btn btn--ghost" href="#cloud">Cloud</a>
+          <a class="btn btn--ghost" href="#dashboard">Dashboard</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Cloud animation panel -->
+      <div class="pHero__right">
+        <div class="consoleBox">
+          <div class="consoleBox__head">
+            <span class="mono">MQTT_LINK :: cloud_backup</span>
+            <span class="runDot"><span class="dotLive"></span><span class="mono">RUN</span></span>
+          </div>
+
+          <div class="consoleBox__body">
+            <div class="cloudStage">
+              <!-- canvas animation -->
+              <canvas id="cloudCanvas" class="cloudCanvas"></canvas>
+
+              <!-- little status card -->
+              <div class="cloudHud">
+                <div class="hudRow">
+                  <span class="mono subtle">device</span>
+                  <span class="mono">POS_STM32H750</span>
+                </div>
+                <div class="hudRow">
+                  <span class="mono subtle">link</span>
+                  <span class="mono" id="cloudLink">CONNECTING...</span>
+                </div>
+                <div class="hudRow">
+                  <span class="mono subtle">topic</span>
+                  <span class="mono">store/bill/+</span>
+                </div>
+                <div class="hudRow">
+                  <span class="mono subtle">packets</span>
+                  <span class="mono" id="pktCount">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="consoleLog mono" id="cloudLog">
+              log: init • broker: mqtt • uplink: M58 • mode: backup + monitor
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTENT GRID -->
+    <section class="pGrid">
+
+      <!-- Technologies -->
+      <article class="pCard" id="tech">
+        <h2 class="h2"><span class="mono">/</span> Technologies Used</h2>
+        <ul class="pList subtle">
+          <li><b>STM32H750VBT6</b>, Embedded C</li>
+          <li><b>DWIN UART protocol</b> (UI pages + command frames)</li>
+          <li><b>MQTT</b> (payload design, publish/retry)</li>
+          <li><b>M58 communication board</b> for connectivity</li>
+          <li><b>Qt dashboard</b> for monitoring & reports</li>
+          <li>UART / RS232 / USB + thermal printer support</li>
+        </ul>
+      </article>
+
+      <!-- Key Features -->
+      <article class="pCard" id="features">
+        <h2 class="h2"><span class="mono">/</span> Key Features</h2>
+        <ul class="pList subtle">
+          <li>Integrated <b>1D/2D barcode scanner</b></li>
+          <li><b>GST billing</b>, discount & reporting</li>
+          <li><b>5000+</b> product storage</li>
+          <li><b>3000+</b> bills/day throughput</li>
+          <li>Thermal printer support + custom logo printing</li>
+          <li>Industrial retail design (stable + long-run)</li>
+        </ul>
+      </article>
+
+      <!-- Cloud Connectivity -->
+      <article class="pCard" id="cloud">
+        <h2 class="h2"><span class="mono">/</span> Cloud Connectivity</h2>
+        <ul class="pList subtle">
+          <li>MQTT protocol implemented for billing backup</li>
+          <li>Connected using <b>M58</b> communication board</li>
+          <li>All billing data backed up to server</li>
+          <li>Real-time transaction upload</li>
+          <li>Remote monitoring support</li>
+        </ul>
+
+        <div class="pMiniBox">
+          <div class="mono subtle">example payload</div>
+          <pre class="mono pCode" id="payloadPreview"></pre>
+        </div>
+      </article>
+
+      <!-- Remote Dashboard -->
+      <article class="pCard" id="dashboard">
+        <h2 class="h2"><span class="mono">/</span> Remote Dashboard</h2>
+        <ul class="pList subtle">
+          <li>Designed <b>Qt-based dashboard</b></li>
+          <li>Remote report access</li>
+          <li>Sales & inventory monitoring</li>
+          <li>Device status tracking</li>
+        </ul>
+      </article>
+
+    </section>
+
+    <footer class="pFooter mono subtle">
+      <span>© <span id="year"></span> Shiva • project_02</span>
+      <a href="./index.html#projects">back to projects</a>
+    </footer>
+
+  </main>
+
+  <script src="./projct2.jss"></script>
+</body>
+</html>
